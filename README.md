@@ -25,3 +25,27 @@ Transforms a personal project into a publishable open-source repository by autom
 - Multi-language support (English + Chinese + custom languages) with independent Issue/PR template language choice
 
 The user selects which steps to run and which languages to support upfront. Templates are bundled and sourced from authoritative open-source projects.
+
+### dense-cheatsheet
+
+Turn notes into a one- or two-sided A4 cheat sheet with three columns per side.
+
+[![Front and back of the A4 counting and probability sheet, shown side by side](docs/images/preview.webp)](skills/dense-cheatsheet/examples/preview.pdf)
+
+**One-line install:**
+```bash
+npx skills add https://github.com/inscripoem/skills --skill dense-cheatsheet
+```
+
+**What it does:**
+The agent groups related formulas, comparisons and worked examples, then builds the sheet from editable Typst files.
+
+- Fits each column independently and flags columns that exceed the minimum font size limit
+- Exports a print-ready PDF, a PNG for each side and per-column font sizes and fill percentages
+- Reuses Typst when available and guides setup on Windows, macOS and Linux when needed
+
+[![Two excerpts from the back showing a probability table, formulas and worked dice examples](docs/images/detail.webp)](docs/images/detail.webp)
+
+[Full PDF](skills/dense-cheatsheet/examples/preview.pdf) · [Example source](skills/dense-cheatsheet/assets/main.typ) · [Layout template](skills/dense-cheatsheet/assets/sheet.typ)
+
+The multi-column layout and tables in this independent Typst template were inspired by [CloudyPage by Penny-Z](https://github.com/Penny-Z/CloudyPage).

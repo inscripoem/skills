@@ -25,3 +25,27 @@ npx skills add https://github.com/inscripoem/skills --skill init-opensource
 - 多语言支持（英文 + 中文 + 自定义语言），Issue/PR 模板语言可独立选择
 
 用户可在开始时选择要执行的步骤和需要的语言，所有模板均来自权威开源项目。
+
+### dense-cheatsheet
+
+将笔记排成单面或双面 A4 速查表，每面三栏。
+
+[![计数与概率速查表，左侧为正面，右侧为背面](docs/images/preview.webp)](skills/dense-cheatsheet/examples/preview.pdf)
+
+**一键安装：**
+```bash
+npx skills add https://github.com/inscripoem/skills --skill dense-cheatsheet
+```
+
+**功能简介：**
+助手将相关公式、对照表和例题编排在一起，再用可编辑的 Typst 源文件生成速查表。
+
+- 逐栏调整字号，若降至最小字号仍放不下，提示需要精简的栏位
+- 导出打印用 PDF、逐面 PNG 预览图，以及每栏的字号和高度占用率
+- 优先复用本机 Typst，需要时指导助手在 Windows、macOS 和 Linux 上安装
+
+[![背面 Q4a 与 Q6a 局部放大，展示概率对照表、公式和掷骰子例题](docs/images/detail.webp)](docs/images/detail.webp)
+
+[完整 PDF](skills/dense-cheatsheet/examples/preview.pdf) · [示例源码](skills/dense-cheatsheet/assets/main.typ) · [排版模板](skills/dense-cheatsheet/assets/sheet.typ)
+
+本模板使用 Typst 独立编写，多栏布局与表格设计参考了 Penny-Z 的 [CloudyPage 云中笺](https://github.com/Penny-Z/CloudyPage)。
