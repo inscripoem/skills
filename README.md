@@ -40,11 +40,12 @@ npx skills add https://github.com/inscripoem/skills --skill dense-cheatsheet
 **What it does:**
 The agent groups related formulas, comparisons and worked examples, then builds the sheet from editable Typst files.
 
+- Draws decisions, process steps and two-party exchanges with [native Typst helpers](skills/dense-cheatsheet/references/diagrams.md)
 - Fits each column independently and flags columns that exceed the minimum font size limit
 - Exports a print-ready PDF, a PNG for each side and per-column font sizes and fill percentages
 - Reuses Typst when available and guides setup on Windows, macOS and Linux when needed
 
-[![Two excerpts from the back showing a probability table, formulas and worked dice examples](docs/images/detail.webp)](docs/images/detail.webp)
+[![A decision fork for choosing a counting rule and a probability tree for two draws](docs/images/detail.webp)](docs/images/detail.webp)
 
 [Full PDF](skills/dense-cheatsheet/examples/preview.pdf) · [Example source](skills/dense-cheatsheet/assets/main.typ) · [Layout template](skills/dense-cheatsheet/assets/sheet.typ)
 

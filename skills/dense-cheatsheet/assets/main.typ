@@ -1,4 +1,4 @@
-#import "sheet.typ": sheet, side, topic, worked
+#import "sheet.typ": sheet, side, topic, worked, fork, flow
 #set document(title: "Counting and probability")
 
 #let front = side(
@@ -6,7 +6,12 @@
   [
     #topic("Q1a", [Identify one outcome], hint: [start here])
 
-    *List one possible answer.* If swapping two entries changes the outcome, order matters. If an item can fill more than one position, repetition is allowed. Let n count distinct choices and r count positions.
+    *Write down one outcome.* Let n be the number of choices and r the number of positions.
+
+    #fork([Does swapping two entries change the result?],
+      [Yes], [Order matters], [No], [Ignore order])
+
+    If a choice can fill more than one position, use the last column below.
 
     #table(columns: (auto, 1fr, 1fr),
       [Order], [No repeats], [Repeats allowed],
@@ -72,7 +77,11 @@
 
     #topic("Q2c", [Assign roles], hint: [teams])
 
-    *Choose, then assign.* A team of four from ten with a chair and secretary gives C(10,4)×4×3=2,520. Check by picking officers first and then two ordinary members. 10×9×C(8,2)=2,520.
+    *Choose, then assign.* Pick four people from ten, then name a chair and a secretary from the team.
+
+    #flow([Team \ $binom(10,4)$], [Chair \ 4 choices], [Secretary \ 3 choices])
+
+    #worked[210×4×3=2,520. Check by choosing the officers first and then two ordinary members. 10×9×C(8,2)=2,520.]
 
     *Split into teams.* With eight people, two named teams of four give C(8,4)=70. Two unnamed teams of four give 35 because exchanging the groups changes no membership. Groups of different sizes are distinguishable by size.
 
@@ -193,9 +202,13 @@
 
     #topic("Q5c", [Tree diagrams], hint: [branches])
 
-    *Multiply along a path, sum disjoint paths.* At every fork outgoing probabilities sum to one. Without replacement, update both the remaining count and the total after each draw.
+    *Multiply down a path, add disjoint paths.* Draw twice from three red and two blue balls without replacement. Each first draw leaves four balls.
 
-    #worked[Draw twice from three red and two blue balls without replacement. Red then blue gives (3/5)(2/4)=3/10. Blue then red gives (2/5)(3/4)=3/10. Either order gives 3/5. With replacement it becomes 2(3/5)(2/5)=12/25.]
+    #fork([First draw → possible second draws],
+      [Red · 3/5], [R 2/4 · B 2/4],
+      [Blue · 2/5], [R 3/4 · B 1/4])
+
+    #worked[Different colors give RB + BR = (3/5)(2/4) + (2/5)(3/4) = 3/5. With replacement the answer becomes 2(3/5)(2/5)=12/25.]
 
     #topic("Q5d", [Reverse the condition], hint: [Bayes])
 
@@ -238,6 +251,8 @@
     #worked[Five independent trials with p=0.2. Exactly two gives 10×0.2²×0.8³=0.2048. At least two gives 1−0.8⁵−5×0.2×0.8⁴=0.26272.]
 
     #topic("Q6c", [No replacement], hint: [finite pool])
+
+    #flow([Choose marked], [Choose others], [Divide by total])
 
     A pool of N items contains K marked ones. Draw n uniformly without replacement. For exactly k marked, choose k marked and n−k unmarked, then divide by the total number of subsets of size n.
 

@@ -79,3 +79,50 @@
     assert(counter(page).final().first() == pages.len(), message: "Unexpected extra page.")
   }
 }
+
+// Keep labels at the current column size and let the grid wrap them.
+#let node(body, dark: false) = block(
+  width: 100%, inset: (x: .26em, y: .35em), radius: .22em,
+  fill: if dark { navy } else { rgb("e4f1ef") },
+  align(center, text(fill: if dark { white } else { ink }, weight: "bold", body)),
+)
+
+#let fork(question, left-label, left-result, right-label, right-result) = block(
+  width: 100%, breakable: false,
+  grid(columns: (1fr, 1fr), column-gutter: .52em, row-gutter: .22em,
+    align: center + horizon,
+    grid.cell(colspan: 2, node(question, dark: true)),
+    [↙ #left-label], [#right-label ↘],
+    node(left-result), node(right-result),
+  ),
+)
+
+#let flow(..steps) = {
+  let items = steps.pos()
+  assert(items.len() in (2, 3), message: "Use two or three steps per row.")
+  let cells = ()
+  for (i, item) in items.enumerate() {
+    if i > 0 { cells.push([→]) }
+    cells.push(node(item, dark: i == 0))
+  }
+  block(width: 100%, breakable: false,
+    grid(columns: (1fr, 1.4em) * (items.len() - 1) + (1fr,),
+      align: center + horizon, ..cells))
+}
+
+// Each message is a (direction, label) pair. Time runs down the page.
+#let exchange(sender, peer, ..messages) = {
+  let rows = ()
+  for (i, msg) in messages.pos().enumerate() {
+    let (direction, label) = msg
+    assert(direction in ("->", "<-"), message: "Expected -> or <-.")
+    let forward = direction == "->"
+    rows.push(grid.cell(colspan: 2, block(width: 100%, inset: .3em,
+      fill: if calc.even(i) { rgb("edf2f5") } else { rgb("f8fafa") },
+      grid(columns: (1.5em, 1fr, 1.5em), align: center + horizon,
+        if forward { [●] } else { [←] }, label,
+        if forward { [→] } else { [●] }))))
+  }
+  block(width: 100%, breakable: false, grid(columns: (1fr, 1fr),
+    column-gutter: .4em, node(sender, dark: true), node(peer), ..rows))
+}

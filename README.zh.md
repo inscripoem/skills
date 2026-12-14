@@ -40,11 +40,12 @@ npx skills add https://github.com/inscripoem/skills --skill dense-cheatsheet
 **功能简介：**
 助手将相关公式、对照表和例题编排在一起，再用可编辑的 Typst 源文件生成速查表。
 
+- 根据题型选用判断图、步骤流程图和双向消息时序图，附[原生 Typst 绘图示例](skills/dense-cheatsheet/references/diagrams.md)
 - 逐栏调整字号，若降至最小字号仍放不下，提示需要精简的栏位
 - 导出打印用 PDF、逐面 PNG 预览图，以及每栏的字号和高度占用率
 - 优先复用本机 Typst，需要时指导助手在 Windows、macOS 和 Linux 上安装
 
-[![背面 Q4a 与 Q6a 局部放大，展示概率对照表、公式和掷骰子例题](docs/images/detail.webp)](docs/images/detail.webp)
+[![局部放大，展示计数公式选择和不放回抽球的概率分支](docs/images/detail.webp)](docs/images/detail.webp)
 
 [完整 PDF](skills/dense-cheatsheet/examples/preview.pdf) · [示例源码](skills/dense-cheatsheet/assets/main.typ) · [排版模板](skills/dense-cheatsheet/assets/sheet.typ)
 
